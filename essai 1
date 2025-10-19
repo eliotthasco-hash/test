@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donne ton idée écolo</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #e0f7e0;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    color: #3AB795;
+    text-align: center;
+  }
+  p {
+    text-align: center;
+    max-width: 500px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+  }
+  textarea {
+    width: 300px;
+    height: 100px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: none;
+    margin-bottom: 10px;
+  }
+  button {
+    background-color: #3AB795;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #2e9670;
+  }
+  .merci {
+    color: #3AB795;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<h1>Participe à la Charte Verte de l'IUT Hubert Curien !</h1>
+<p>Partage ton idée pour rendre notre campus plus écologique. Chaque suggestion compte !</p>
+<form id="ecoForm">
+  <textarea id="idee" placeholder="Écris ton idée ici..."></textarea>
+  <button type="submit">Envoyer mon idée</button>
+</form>
+<p class="merci" id="merciMessage" style="display:none;">Merci ! Ton idée contribuera à un IUT plus vert.</p>
+
+<script>
+document.getElementById('ecoForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  let idee = document.getElementById('idee').value;
+  if(idee.trim() !== "") {
+    console.log("Nouvelle idée :", idee); // Ici les idées s'affichent dans la console
+    document.getElementById('ecoForm').style.display = 'none';
+    document.getElementById('merciMessage').style.display = 'block';
+  } else {
+    alert("Merci d'écrire une idée avant d'envoyer !");
+  }
+});
+</script>
+</body>
+</html>
